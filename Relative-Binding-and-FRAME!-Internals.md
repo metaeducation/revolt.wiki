@@ -1,12 +1,12 @@
 # What is Binding?
 
-In Rebol, **"Binding"** is property of ANY-WORD! values (like `foo`, `foo:`, `:foo`, etc.) that connects them to a storage location where that word's value may be "looked up".  These binding locations are essentially dictionaries.  They match the **"Key"** (the symbol value assigned to the word) to a slot of memory suitable for holding any kind of Rebol value, known as the **"Var"**.
+In Rebol, **"Binding"** is property of ANY-WORD! values (like `foo`, `foo:`, `:foo`, etc.) that connects them to a storage location where that word's value may be "looked up".  These binding locations are essentially dictionaries.  They match the **"Key"** *(the symbol value assigned to the word)* with a slot of memory suitable for holding any kind of Rebol value, known as the **"Var"**.
 
-Ren-C formalizes the name for the category of values that may serve as binding targets (e.g. OBJECT!, PORT!, MODULE!, ERROR!) as being called **"Contexts"**
+Ren-C formalizes the name for the category of values that may serve as binding targets (e.g. OBJECT!, PORT!, MODULE!, ERROR!) as being called **"Contexts"**.  It also adds another called FRAME!.  This article is a work in progress, intending to discuss history and motivation, and the essential mechanics of a solution currently under development.
 
 # Specific Binding
 
-Ren-C has named bindings that connect a word to a fixed variable slot to be **"Specific"** bindings.  If the value is updated through one word with a specific binding, then another word with that specific binding will always see that update.
+The Ren-C term for bindings that connect a word *persistently* to a fixed variable slot as **"Specific"** bindings.  If the value is updated through one word with a specific binding, then another word with that specific binding will always see that update.
 
 Bindings into OBJECT! are specific in R3-Alpha:
 
@@ -14,10 +14,12 @@ Bindings into OBJECT! are specific in R3-Alpha:
      >> word: bind 'foo obj
      >> print get word
      10
+
      >> obj/foo: 20
      >> print get word
+     20
 
-The ability of blocks to code to retain the meaning behind their binding when passed to functions is a cornerstone of the function of Rebol.  It is the reason why users can do things like write control constructs as functions, and use words that are the same as the words in code blocks passed to them to execute.  Continuing with the bound `word` holding `foo`:
+The ability of blocks of code to retain the meaning behind their binding when passed to functions is a cornerstone of the function of Rebol.  It is the reason why users can do things like write control constructs as functions, and use words that are the same as the words in code blocks passed to them to execute.  Continuing the example above:
 
     >> test: func [arg /local foo] [
         foo: 10
@@ -52,15 +54,15 @@ A FUNCTION! could serve as a binding target in R3-Alpha.  But these functions we
     1 ;-- Notice this is not 2 :-/
     1
 
-This behavior may seem expectable or acceptable to some.  One might even imagine it useful, if designing recursions of a function and wanting to take advantage of it somehow.
+This behavior may seem acceptable.  One might even imagine it useful, if designing recursions of a function and wanting to take advantage of it somehow.
 
-Yet from a language point of view, *it undermines some of the most important code the system seeks to enable*: **generic code**.  Imagining utilities like COLLECT or writing one's own versions of control constructs, they are designed specifically to be combined in ways that have not been anticipated.
+Yet from a language point of view, *it undermines some of the most important code the system seeks to enable*: **generic code**.  Consider utilities like COLLECT, or writing one's own versions of control constructs, they are designed specifically to be combined in ways that have not been anticipated.
 
-Consider this: A WHILE loop is not that likely to use its own code in its implementation.  *But* a user of a WHILE loop may well put other WHILE loops inside of it.  One level of the WHILE will be on the stack when another comes later.  If the code and bindings of one level have unexpected impact on another, the composability is harmed.
+For instance, a WHILE loop is not that likely to use its own code in its implementation.  *But* a user of a WHILE loop may well put other WHILE loops inside of it.  One level of the WHILE will be on the stack when another comes later.  If the code and bindings of one level have unexpected impact on another, composability is harmed.
 
 # R3-Alpha's CLOSURE!
 
-Users of Rebol who were working on generic code and tools ran up against exactly the problem described.  To address the lack of specific binding in function arguments and locals, CLOSURE! was created as an answer:
+Users of Rebol who were working on generic code and tools ran up against exactly the problem described.  To address the lack of specific binding in function arguments and locals, CLOSURE! was created:
 
     >> foo: closure [x code] [
         append code [print x]
@@ -97,9 +99,9 @@ An additional feature of CLOSURE! was that the bindings would persist even when 
 
 # The dark side of CLOSURE!
 
-While CLOSURE! may seem like a sizable improvement, it wasn't considered a replacement for FUNCTION!.  The reason wasn't that FUNCTION's properties were generally desirable, but because of the relative inefficiency.  The reason CLOSURE! worked was a relatively simple implementation: it was creating an OBJECT! for the words on every call, and then deep copying the body and rebinding it to that object.
+While CLOSURE! may seem like a sizable improvement, it wasn't adopted as a full replacement for FUNCTION!.  The reason wasn't that FUNCTION's properties were generally desirable, but because of the relative inefficiency.  How CLOSURE! worked was a relatively simple implementation: it was creating an OBJECT! context on every call, and then deep copying the body and rebinding it to that object.
 
-To put in perspective what the efficiency differential is, this is essentially what CLOSURE! was doing for every call of the function above:
+To put in perspective what the efficiency differential is, this is essentially what CLOSURE! behaved like:
 
     c: function [x-arg] [
         obj: make object! [x: x-arg]
@@ -108,11 +110,11 @@ To put in perspective what the efficiency differential is, this is essentially w
         do obj 
     ]
 
-That's a deep copy and rebind of the body on *every call*.  With longer code that could be a lot of time.  But not just time...the objects and all the series for the body would then become a burden on the garbage collector.
+That's a deep copy and rebind of the body on *every call*.  With longer code that could be a lot of time.  But not just time in invocation...the objects and all the series for the body would then become a burden on the garbage collector.
 
-It was a simple and Rebol-like solution to the problem, but a difficult one for people to accept as the new implementation of FUNCTION!.  It seemed unavoidable because there was no other way to do it.
+It was a simple and Rebol-like solution to the problem, but a difficult one for people to accept as the new implementation of FUNCTION!.  It seemed unavoidable to have a *"fast but broken"* way and a *"good but inefficient"* way.
 
-Or was there?
+Ren-C sought to examine the problem to find a single specific-binding solution at acceptable cost, that could remove the cumbersome distraction of FUNCTION! vs. CLOSURE! from the user's awareness.
 
 # The "Unsolvable" Problem 
 
@@ -123,18 +125,32 @@ What the "unsolvable problem" was is essentially the idea of it being impossible
 * A pointer to the context where the word was bound (or NULL if unbound)
 * An index caching the numbered context slot that symbol's value was in
 
-The pattern of bits representing that word lived in the body of another pattern of bits representing the series and all its other values.  With the implementation working how it did, with a single copy of the series in a function body you had to interpret the bits in one way.  You could pick the most recent function call, the oldest one, or pick one at random.  But without some other clue of context, those four pieces of information seen the same in each function call needed some kind of singular decision to know where to get the var data for that word.
+The pattern of bits representing that word lived in the body of another pattern of bits representing the series *(and all the other values around the word)*.  With the implementation working how it did, with a single copy of the series in a function body you had to interpret the bits in one single way.  You could pick the most recent function call, the oldest one, or pick one at random.  But without some other clue of context, those four pieces of information meant effectively one thing.
 
-Conceived in Ren-C was an ambitious idea to preserve the basic mechanics, disturb the C codebase as little as possible, not copy the bodies or make objects...and get specific binding.  What *wouldn't* be happening would be that when the function finished running, any leaked words would no longer resolve--ever again.
+For the "statement of the obvious": any plan for specificity in such a situation must involve creating a kind of function-relative binding.  The relatively bound words would lay dormant in the body, then become made specific when re-assembled with context information that would come from...somewhere else.  The question was always how to make the reassembly process lighter-weight than deep copying the body, and how to make it work at all in Rebol's basic mechanics.
 
-# Relative Binding, Made Specific
+# A New Kind of Context: FRAME!
 
-Any plan for specificity in such a situation must involve creating a kind of function-relative binding that would lay dormant in the body, that could be made specific when re-assembled with the context.  That is obvious.  The question was how to make the reassembly process lighter-weight than deep copying the body.
+If a piece of context information needed to be provided and joined with the fixed information representing a relative word in a series, that context needed a name.  It took the name FRAME! (which had been reclaimed from an internal type in R3-Alpha that was deleted from Ren-C.)
 
-One essential question: *How could the system remain simple ANSI C89 while running complex projections and seeing bits in series that weren't there?*  In spite of what might be technically possible, Rebol was an implementation and a purposefully spare one...
+The idea for a frame would be that it would be a binding target, and it would have the same lifetime as a function.  So unlike the words from CLOSURE!, you would not be able to look them up after a function call...because the data for the arguments on the stack would have been cleared away.  However, the lookups would neither crash nor accidentally reactivate to random data due to recycled memory or future calls...a word that had wound up bound to a FRAME! that terminated would be an error for as long as references continued to exist to it.
 
-The steps are these:
+This implied that FRAME!'s implementation shouldn't (and couldn't) just be the call stack pointer for the function invocation from when it was alive.  It would have to be a separate entity, and it would have to participate in the garbage collector.  But it could likely be a very *light* entity, that perhaps even collapsed to the size of a pointer or two in a memory pool while it awaited GC.
 
-* Establish for each function call a lightweight entity known as a FRAME!  FRAME! is a kind of context that comes into being when an instance of a FUNCTION! is invoked, and holds the arguments and locals specified.  When the function ceases running, any word values that were bound into that frame will no longer be able to be looked up...and will be treated similarly to as if they were unbound *(with a different error message given in some cases)*.  It will have to exist until it is GC'd but may be as small as 2 pointers in size.
+# From Relative to Specific
+
+If the bindings of words representing function arguments and locals were relatively bound to a function, it would be bringing that together with a FRAME! that would make them specific.  These specifically bound words couldn't be put into the series representing the body of the function because it needed to be used by other invocations.  So how would they work?
+
+The idea became that there would exist for each word in a FRAME! a "specific word proxy" pointer.  When iterating an array the specific means of looking up a binding would be disabled on elements unless they had been run through a "Specific()" function to couple them with a FRAME!...and the pointer that would be returned to the after Specific() would be to the proxy word that was navigated to.  This word would be good enough to pass around for processing to comparison routines or variable fetching routines, yet at the same time "disconnected" from the location in the series where its relative word lived.
+
+Beyond all the other challenges, this was now introducing a new dichotomy in REBVALs.  There would now be "RELVALs" (?)...values that hadn't gone under scrutiny for whether they needed to be reunited with a frame to be meaningful.  And once specified there would be "SPCVALs" (?), which may be completely different pointers.  Which routines would require which?  It would be easy to have flags for runtime checking, but without compile-time checking how could the generic flow of REBVALs in the program be analyzed to head off wayward runtime errors?
+
+# Enter C++11 for static analysis
+
+One of the tools in Ren-C's arsenal is having been brought up to speed for building under compilers like ANSI-C 89 as well as under C++11 and beyond.  Although it involves know-how and contorting C++ in funny ways, it is possible to build constructs that allow the adding of very sophisticated checks to C programs without necessarily requiring them to change the source as its compiled in C89.
+
+Having the tool and the experience available, it seemed the only way to retrofit a codebase like Rebol for a feature this drastic would be with the help of a C++ build pointing out any flaws.  But the goal was to make the changes and rules reasonable enough that they could still be reasonably modified under C, just more manually.
+
+What precipitated were the creation of new classes that would be synonyms for `REBVAL*`in the C build, but instead of raw pointers in the C++ build would enforce policies and correctness.
 
 ... to be continued... late
