@@ -11,5 +11,6 @@ On the same OS (for example windows) R3 binaries size are increasing.
 * From rebolsource.net: 552kb
 * From ren-c (10-DEC-2015): 905kb
 * From ren-c (13-JAN-2016): 1308kb
+
 What explains the increase of the size of this executable?
 
