@@ -1,46 +1,41 @@
-                                                                               margin->|
-
-[1]: https://raw.githubusercontent.com/metaeducation/ren-c/master/ren-c-logo.png
-[2]: https://travis-ci.org/metaeducation/ren-c.svg?branch=master
-
-![Ren-C Logo][1]
+![Ren-C Logo][100]
 
 # Ren/C
-[![Build Status][2]](https://travis-ci.org/metaeducation/ren-c)
+[![Build Status][101]](https://travis-ci.org/metaeducation/ren-c)
 
 *(Note: This is the "living" version of the README.md in the root directory of Rebol3's
 "Ren-C" branch source.  It is snapshotted periodically, but kept up to date here.)*
 
-**Ren-C** is an interim fork of the open sourced [Rebol][3] codebase (which was given
-to the open source community under an Apache 2.0 license [on 12-Dec-2012][4]).  The
+**Ren-C** is an interim fork of the open sourced [Rebol][1] codebase (which was given
+to the open source community under an Apache 2.0 license [on 12-Dec-2012][2]).  The
 goal of the project isn't to be a new language or a different console, rather to provide
 an smooth API for embedding a Rebol interpreter in C programs.  This API would offer
 nearly the full range of power that is internally offered to the core, making it
 easy to write new clients or REPLs using it.
 
-[3]: https://en.wikipedia.org/wiki/Rebol
-[4]: http://www.rebol.com/cgi-bin/blog.r?view=0519
+[1]: https://en.wikipedia.org/wiki/Rebol
+[2]: http://www.rebol.com/cgi-bin/blog.r?view=0519
 
 In the process of factoring the project, Ren-C also aspires to solve several of the
 major outstanding design problems that were left undone in the R3-Alpha codebase.  In
 doing so, the hope is to provide an artifact that would rally common usage between the
-[mainline builds][5], community builds, and those made by [Atronix Engineering][6] and
-[Saphirion AG][7].  For progress and notes on these issues, the notes are tracked on
-a [Trello board][8]--which is updated regularly.
+[mainline builds][3], community builds, and those made by [Atronix Engineering][4] and
+[Saphirion AG][5].  For progress and notes on these issues, the notes are tracked on
+a [Trello board][6]--which is updated regularly.
 
-[5]: http://rebolsource.net
-[6]: http://www.atronixengineering.com/downloads
-[7]: http://development.saphirion.com/rebol/saphir/
-[8]: https://trello.com/b/l385BE7a/rebol3-porting-guide-ren-c-branch
+[3]: http://rebolsource.net
+[4]: http://www.atronixengineering.com/downloads
+[5]: http://development.saphirion.com/rebol/saphir/
+[6]: https://trello.com/b/l385BE7a/rebol3-porting-guide-ren-c-branch
 
 To promote the Rebol community's participation in public forums, development discussion
-for Ren-C generally takes place in the [Rebol and Red StackOverflow Chat][9].  It is
-also possible to contact the developers through the [Ren-C GitHub Issues][10] page.
+for Ren-C generally takes place in the [Rebol and Red StackOverflow Chat][7].  It is
+also possible to contact the developers through the [Ren-C GitHub Issues][8] page.
 This should be limited to questions regarding the Ren-C builds specifically, with
 overall language design questions in the `rebol-issues` repository of Rebol's GitHub.
 
-[9]: http://rebolsource.net/go/chat-faq
-[10]: https://github.com/metaeducation/ren-c/issues
+[7]: http://rebolsource.net/go/chat-faq
+[8]: https://github.com/metaeducation/ren-c/issues
 
 
 ## Building
@@ -186,3 +181,8 @@ and extraction, starting from a basis of code that does function.
 Discussion for this project is on StackOverflow Chat.
 
 http://rebolsource.net/go/chat-faq
+
+-------------------------------------------------------------------------------margin->|
+
+[100]: https://raw.githubusercontent.com/metaeducation/ren-c/master/ren-c-logo.png
+[101]: https://travis-ci.org/metaeducation/ren-c.svg?branch=master
