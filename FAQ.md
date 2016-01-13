@@ -5,3 +5,11 @@
 ## What kind of question is okay to ask here?
 
 > There are no bad questions--only questions that will be edited out of this wiki and not answered *(or answered in chat)*.
+
+### Size of R3 executable
+On the same OS (for example windows) R3 binaries size are increasing.
+From rebolsource.net: 552kb
+From ren-c (10-DEC-2015): 905kb
+From ren-c (13-JAN-2016): 1308kb
+What explains the increase of the size of this executable?
+
