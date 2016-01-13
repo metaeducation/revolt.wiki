@@ -6,11 +6,20 @@
 
 > There are no bad questions--only questions that will be edited out of this wiki and not answered *(or answered in chat)*.
 
-### Size of R3 executable
-On the same OS (for example windows) R3 binaries size are increasing.
-* From rebolsource.net: 552kb
-* From ren-c (10-DEC-2015): 905kb
-* From ren-c (13-JAN-2016): 1308kb
+## What explains the increase of the size of the R3 executable?
 
-What explains the increase of the size of this executable?
+> On the same OS (for example windows) R3 binaries size are increasing.
+>
+> * From rebolsource.net: 552kb
+> * From ren-c (10-DEC-2015): 905kb
+> * From ren-c (13-JAN-2016): 1308kb
 
+You are certainly using a debug build.  **And you should be.**  Unlike R3-Alpha, Ren-C *has* a debug build...and as a consequence can be hardened against mystery bugs.  So it is requested at this time that stakeholders do not turn off these additional alarms, checks, and reporting.  Leaving it in means that while you run, you are helping to give valuable feedback about anything suspicious going on.  
+
+Note that there's little limits to how big a debug build can get, if you keep adding in instrumentation.  On one Kubuntu 64-bit machine on hand, r3 is *14944640 bytes*.  But that includes debug symbols, a zero optimization level (`-O0`) to aid in variable inspection and debugging, linking in the "address sanitizer" and "undefined behavior santitizer" [from Google](https://github.com/google/sanitizers), and the FFI.  After turning all those things off, the r3 that comes back is `818024 bytes`.
+
+There is nothing intrinsic to the methods of Ren-C that will make its core portions larger than R3-Alpha.  It is actually anticipated to not only correct foundational flaws and be more reliable, but be faster and smaller as well.  Yet today's Ren-C is intrinsically bigger than R3-Alpha because it was extracted from Atronix Engineering's codebase...which in turn had come from Saphirion AG's codebase.  While some GUI code could be taken out, not all of it could--there still are some services inside Ren-C, which are awaiting factorization but being maintained so that things like [Atronix's ZOE](http://www.atronixengineering.com/zoe) will be able to run on Ren-C.
+
+Beyond the "R3-View" GUI bits that couldn't be factored out entirely yet, some increases in size were simply unavoidable.  For instance: the inclusion of cryptography libraries needed for HTTPS...where HTTPS was considered a non-negotiable feature by basically everyone.  But one known "bad" situation is that there are two PNG-decoding codebases and consequently two zlib decompression methods--this arose from a bug in R3-Alpha's PNG decoding that led Saphirion to add another library without unhooking the old one from where it was being used.  That could be addressed by a motivated individual with some time, who would decide which is the better library to be kept and how to make the cuts.  But it is not on the critical path of issues being addressed *(feel free to volunteer, though!)*
+
+In any case, this question brings up an important point--which is that Ren-C is a developer oriented library in a state of development.  At present, one must know a bit about makefiles and C to really get into evaluating it.  By all means do feel free to gather data, but please DO ask questions before making assumptions (that's what this list is for).  If you *are* going to compare size or speed, do not do it without knowing what you're looking at.
