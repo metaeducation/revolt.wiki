@@ -14,7 +14,9 @@
 > * From ren-c (10-DEC-2015): 905kb
 > * From ren-c (13-JAN-2016): 1308kb
 
-You are certainly using a debug build.  **And you should be.**  Unlike R3-Alpha, Ren-C *has* a debug build...and as a consequence can be hardened against mystery bugs.  So it is requested at this time that stakeholders do not turn off these additional alarms, checks, and reporting.  Leaving it in means that while you run, you are helping to give valuable feedback about anything suspicious going on.  
+If you noticed a recent change, check your makefile for optimization settings.  If you were told to change it to `-O0` at one point and didn't change it back to `-O2`, that would explain the change between those times.
+
+But more to the point about Ren-C's size, on one point: you are certainly using a debug build.  **And you should be.**  Unlike R3-Alpha, Ren-C *has* a debug build...and as a consequence can be hardened against mystery bugs.  So it is requested at this time that stakeholders do not turn off these additional alarms, checks, and reporting.  Leaving it in means that while you run, you are helping to give valuable feedback about anything suspicious going on.  
 
 Note that there's little limits to how big a debug build can get, if you keep adding in instrumentation.  On one Kubuntu 64-bit machine on hand, r3 is *14944640 bytes*.  But that includes debug symbols, a zero optimization level (`-O0`) to aid in variable inspection and debugging, linking in the "address sanitizer" and "undefined behavior santitizer" [from Google](https://github.com/google/sanitizers), and the FFI.  After turning all those things off, the r3 that comes back is `818024 bytes`.
 
