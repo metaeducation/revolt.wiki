@@ -151,6 +151,4 @@ One of the tools in Ren-C's arsenal is having been brought up to speed for build
 
 Having the tool and the experience available, it seemed the only way to retrofit a codebase like Rebol for a feature this drastic would be with the help of a C++ build pointing out any flaws.  But the goal was to make the changes and rules reasonable enough that they could still be reasonably modified under C, just more manually.
 
-What precipitated were the creation of new classes that would be synonyms for `REBVAL*`in the C build, but instead of raw pointers in the C++ build would enforce policies and correctness.
-
-... to be continued... late
+What precipitated were the creation of new classes that would be synonyms for `REBVAL*`in the C build, but instead of raw pointers in the C++ build would enforce policies and correctness.  This is at the core of the solution, which will be elaborated further into the implementation.
