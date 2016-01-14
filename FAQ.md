@@ -10,7 +10,9 @@
 
 ## Are Rebol and Ren-C different languages?
 
-The goal of Ren-C is not to be a language at all, but a temporary fork of the Rebol codebase which is re-incorporated into a formal notion of what "Rebol 3" is.  It is ambitious to suggest that Ren-C's direction would be adopted by a majority of self proclaimed "software rebels".  Yet signs from stakeholders point to the idea that Rebol 3 could very well emerge from something derived from Ren-C's codebase.
+The goal of Ren-C is not to be a language at all, but a temporary fork of the Rebol codebase to redesign its core, which is taken back and re-incorporated into a formal release plan for "The Rebol 3" (non-alpha, non-beta, etc.)
+
+It is ambitious to suggest that Ren-C's direction would be adopted by a majority of self proclaimed "software rebels".  Yet signs from stakeholders point to the idea that Rebol 3 could very well emerge from something derived from Ren-C's codebase.
 
 One driving mantra of the project is to be at a level of quality and improvement that it simply can't *not* be used.
 
