@@ -30,7 +30,7 @@ While to a casual observer it may seem that Ren-C has more kinds of crashes and 
 
 It is requested at this time that stakeholders do not turn off these additional alarms, checks, and reporting.  Leaving it in means that while you run, you are helping to give valuable feedback about anything suspicious going on.  These assertions help the big picture of making it easier to ["Modify with Confidence"](https://trello.com/c/27zkBP58).
 
-But if alerts are seen that didn't exist in R3-Alpha, it should be mentioned that Ren-C is not a "mere bugfix" build.  It is a large scale rewrite of the core portions, making foundational changes.  The assertions are a reason why the changes can be made at all.  They're also a ballast for the future, so that developers who wish to modify the C code in the future will be quickly warned if they make mistakes and have the "living rules" of the system feed back to them on their designs.
+But if things in R3-Alpha get broken sometimes, it should be mentioned that Ren-C is not a "mere bugfix" build.  It is a *large scale rewrite* of the core portions, making foundational changes.  The assertions are a reason why the changes can be made at all.  They're also a ballast for the future, so that developers who wish to modify the C code in the future will be quickly warned if they make mistakes and have the "living rules" of the system feed back to them on their designs.
 
 Users can confirm that not only has Ren-C fixed many outstanding issues from R3-Alpha, but that new crashing issues can be diagnosed and handled much more quickly.  This is because the asserts pinpoint the problem as close to the source as possible.
 
