@@ -29,7 +29,7 @@ Ultimately the goal is that Ren-C will not be something Rebol end-users will be 
 
 The goal of Ren-C is to produce the best and most correct experience in the native code.  If a decision in R3-Alpha is questioned and reversed, it will be wrappers in usermode code which simulate the old behavior.  For aiding in porting, wrappers exist and can be invoked by running:
 
-    do <r3-alpha>
+    do <r3-legacy>
 
 *(In Ren-C, DO of a TAG! is planned to be handled as looking up that tag in the module library, to be converted into a URL to run.)*
 
