@@ -8,6 +8,39 @@
 > There are no bad questions--only questions that will be edited out of this wiki and not answered *(or answered in chat)*.
 
 
+## Is Ren-C compatible with R3-Alpha?
+
+The goal of Ren-C is to produce the best and most correct experience in the native code.  If a decision in R3-Alpha is questioned and reversed, it will be wrappers in usermode code which simulate the old behavior.  For aiding in porting, wrappers exist and can be invoked by running `do <r3-alpha>` *(in Ren-C, DO of a TAG! is planned to be handled as looking up that tag in the module library, to be converted into a URL to run)*.
+
+Ren-C's ability to run much R3-Alpha code is a testament to Rebol's bendability as a language--to be able to undergo a deep restructuring yet still be made to run old code.  However, there are some changes that are part of evaluation and will not be able to be addressed in this way.  Fortunately there aren't that many changes in this category, and (for instance) R3-GUI is running under Ren-C.
+
+Yet philosophically, the belief of many is that Rebol 3 was not yet finished as a standard, and that the process of change picked up by the community was the beginning of that work.  Most clients requiring stability stuck with Rebol2, and there are very few "R3-Alpha only" projects of scale.  The ones that do exist are partners in developing Ren-C, so it really is the case that R3-Alpha compatibility is framed as a porting tool only.
+
+So there is no long term support plan for R3-Alpha on Ren-C.  Though the changes are #ifdef'd in the code at locations that could be selectively reversed by someone with the time or incentive to do it.
+
+## What features does Ren-C have that R3-Alpha didn't?
+
+Generally speaking, it's hoped that the [Rebol3 "Ren-C" porting Trello](https://trello.com/b/l385BE7a/rebol3-porting-guide-ren-c-branch) can serve as the main place for documentation and notes on the changes.  Improvements range from the mundane to the profound--and from finished to unfinished.  But the biggest feature is hopefully a codebase that can be read, understood, and modified with confidence...due to systemic audits and rewrites.
+
+*(However, the multi-faceted solution to definitional returns is a personal favorite of @HostileFork, as being critical to the language's model working.)*
+
+Not covered in the Trello are some of the things that came "for free" by virtue of the effort starting from an extraction of other projects.
+
+* HTTPS support as a protocol written in Rebol code, empowered by underlying cryptography libraries incorporated the C code.  *(Originally contributed by Saphirion.)*
+
+* A foreign function interface (["FFI"](https://en.wikipedia.org/wiki/Foreign_function_interface)), which allows Rebol to load a shared library and then directly call functions in it.  This implementation is based on [libffi](http://sourceware.org/libffi/), and brings new datatypes for interfacing with native libraries, such as LIBRARY!, ROUTINE!, and STRUCT!.  *(Originally contributed by Atronix.)*
+
+> Note: Building Ren-C with the FFI currently requires additional steps or package installation as the FFI library has not been extracted into code following Rebol's build process.
+
+* `CALL` with support for standard input/output redirection (also known as `/INPUT`, `/OUTPUT`, and `/ERROR`).  *(Originally contributed by Atronix.)*
+
+* UDP Network Scheme *(Originally contributed by Atronix.)*
+
+* Serial port support on Linux and Windows.  *(Originally written by Carl Sassenrath, completed & integrated by Joshua Shireman, extended by Atronix.)*
+
+* Ability to make use of native 64-bit math builtins provided by the compiler/math library, where available.  *(Originally contributed by Atronix.)*
+
+
 ## What platforms does Ren-C run on?
 
 In theory Ren-C can be built for any platform that has support for ANSI C89 *(with the caveat that the compiler also support C++ style `// comments`... though one could easily strip all the comments out if one wanted to and then build)*.
