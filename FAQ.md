@@ -6,13 +6,21 @@
 
 > There are no bad questions--only questions that will be edited out of this wiki and not answered *(or answered in chat)*.
 
-## Ren-C has "assertion" crashes that R3-Alpha did not have, is it more brittle?
+## If Ren-C is a library, why does it have an R3 console with improved line continuation?
+
+Having a console built as part of the Ren-C process is an interim situation.  It's not clear how long it will be there, and the line continuations were a user contribution which it seemed there was no harm in accepting.  *(Though it does then mean responding to bug reports in that code, but it's not much code.)*
+
+Keeping the familiar R3-Alpha console alive helps make existing users more able to see the benefits of the work and use it as a replacement.  Having it as part of the build process keeps the turnkey build working and letting people clone/download only one repository instead of building the library and then the console.  Still, some day in the future it will be expected that the responsibility for console maintenance will go to other projects like [Ren Garden](http://rencpp.hostilefork.com/).
+
+## I'm seeing "assertion" crashes in Ren-C that were never in R3-Alpha, is it more brittle?
 
 While to a casual observer it may seem that Ren-C has more kinds of crashes and strange outputs, this is because it has a debug build.  This adds extra code that brings both size and slowness.  **And for now, you SHOULD be using it**--that's why it's on by default.
 
 Unlike R3-Alpha, Ren-C *has* a debug build...and as a consequence can be hardened against mystery bugs.  So it is requested at this time that stakeholders do not turn off these additional alarms, checks, and reporting.  Leaving it in means that while you run, you are helping to give valuable feedback about anything suspicious going on.  These assertions help the big picture of making it easier to ["Modify with Confidence"](https://trello.com/c/27zkBP58)
 
-Users can confirm that not only has Ren-C fixed many outstanding issues, but that their crashing issues can be diagnosed and handled much more quickly--because the asserts pinpoint the problem as close to the source as possible.
+It should be emphasized however that Ren-C is not a "mere bugfix" build.  It is a large scale rewrite of the core portions, making foundational changes.  The assertions are a reason why the changes can be made at all.  They're also a ballast for the future, so that developers who wish to modify the C code in the future will be quickly warned if they make mistakes and have the "living rules" of the system feed back to them on their designs.
+
+Users can confirm that not only has Ren-C fixed many outstanding issues from R3-Alpha, but that new crashing issues can be diagnosed and handled much more quickly.  This is because the asserts pinpoint the problem as close to the source as possible.
 
 ## What explains the increase of the size of the R3 executable?
 
