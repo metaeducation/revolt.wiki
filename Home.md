@@ -8,7 +8,7 @@
 
 **Ren-C** is an interim fork of the [Apache 2.0 open-sourced][1] [Rebol][2] codebase.  The
 goal of the project isn't to be a new language or a different console, rather to provide
-an smooth API for embedding a Rebol interpreter in C programs.  This API would offer
+a smooth API for embedding a Rebol interpreter in C programs.  This API would offer
 nearly the full range of power that is internally offered to the core, making it
 easy to write new clients or REPLs using it.
 
