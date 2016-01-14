@@ -32,10 +32,12 @@ usage between the [mainline builds][3], community builds, and those made by
 [5]: http://www.atronixengineering.com/downloads
 [6]: http://development.saphirion.com/rebol/saphir/
 
-For more information, please visit the FAQ (and feel free to add your own
-questions to the bottom of the list):
+For more information, please visit the FAQ:
 
 https://github.com/metaeducation/ren-c/wiki/FAQ
+
+Feel free to add your own questions to the bottom of the list:
+
 
 ## Community
 
