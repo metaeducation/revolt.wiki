@@ -78,11 +78,7 @@ https://github.com/metaeducation/ren-c/blob/master/make/makefile.boot
 or Ren-C itself.  However, it can build using an old pre-open-source R3-Alpha A111.)*
 
 
--------------------------------------------------------------------------------margin->|
-
 [100]: https://raw.githubusercontent.com/metaeducation/ren-c/master/ren-c-logo.png
-
-# Ren/C
-[![Build Status][101]](https://travis-ci.org/metaeducation/ren-c)
-
 [101]: https://travis-ci.org/metaeducation/ren-c.svg?branch=master
+
+-------------------------------------------------------------------------------margin->|
