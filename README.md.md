@@ -45,7 +45,7 @@ for Ren-C generally takes place in the [Rebol and Red StackOverflow Chat][7].
 [7]: http://rebolsource.net/go/chat-faq
 
 It is also possible to contact the developers through the [Ren-C GitHub Issues][8]
-page.  This should be limited to questions regarding the Ren-C builds specifically, was
+page.  This should be limited to questions regarding the Ren-C builds specifically, as
 overall language design wishes and debates are kept in the `rebol-issues` repository
 of Rebol's GitHub.
 
