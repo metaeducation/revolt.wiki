@@ -32,8 +32,8 @@ usage between the [mainline builds][3], community builds, and those made by
 [5]: http://www.atronixengineering.com/downloads
 [6]: http://development.saphirion.com/rebol/saphir/
 
-Please visit the FAQ, and feel free to add your own questions to the bottom of the
-list:
+For more information, please visit the FAQ (and feel free to add your own
+questions to the bottom of the list):
 
 https://github.com/metaeducation/ren-c/wiki/FAQ
 
@@ -79,4 +79,8 @@ or Ren-C itself.  However, it can build using an old pre-open-source R3-Alpha A1
 -------------------------------------------------------------------------------margin->|
 
 [100]: https://raw.githubusercontent.com/metaeducation/ren-c/master/ren-c-logo.png
+
+# Ren/C
+[![Build Status][101]](https://travis-ci.org/metaeducation/ren-c)
+
 [101]: https://travis-ci.org/metaeducation/ren-c.svg?branch=master
