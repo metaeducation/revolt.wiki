@@ -10,7 +10,7 @@
 
 Having a console built as part of the Ren-C process is an interim situation.  It's not clear how long it will be there, and the line continuations were a user contribution which it seemed there was no harm in accepting.  *(Though it does then mean responding to bug reports in that code, but it's not much code.)*
 
-Keeping the familiar R3-Alpha console alive helps make existing users more able to see the benefits of the work and use it as a replacement.  Having it as part of the build process keeps the turnkey build working and letting people clone/download only one repository instead of building the library and then the console.  Still, some day in the future it will be expected that the responsibility for console maintenance will go to other projects, including [R3/View](http://www.atronixengineering.com/downloads) and [Ren Garden](http://rencpp.hostilefork.com/).
+Keeping the familiar R3-Alpha console alive helps make existing users more able to see the benefits of the work and use it as a replacement.  Having it as part of the build process keeps the turnkey build working and letting people clone/download only one repository instead of building the library and then the console.  Still, some day in the future it will be expected that the responsibility for console maintenance will go to other projects.  This would mean being given back back to serve as the guts of a "Rebol" branded console experience, plus others like [R3/View](http://www.atronixengineering.com/downloads) and [Ren Garden](http://rencpp.hostilefork.com/).
 
 ## I'm seeing "assertion" crashes in Ren-C that were never in R3-Alpha, is it more brittle?
 
