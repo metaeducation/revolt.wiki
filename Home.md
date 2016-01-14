@@ -57,9 +57,8 @@ First get the sources -- from cloning the repository with `git`, or downloading 
 
 https://github.com/metaeducation/ren-c/archive/master.zip
 
-Next you need to [get a pre-built Rebol 3 interpreter](http://rebolsource.net),
-rename it to `r3-make` or `r3-make.exe`, and put it in the `%make/`
-subdirectory.
+Next you need to [get a pre-built R3-Alpha interpreter](http://rebolsource.net), rename
+it to `r3-make` or `r3-make.exe`, and put it in the `%make/` subdirectory.
 
 Then run:
 
@@ -71,6 +70,9 @@ or if the `system/version` in your r3-make doesn't match the target you want)*, 
 to the bootstrap makefile `%src/make/makefile.boot`:
 
 https://github.com/metaeducation/ren-c/blob/master/make/makefile.boot
+
+*(Note: Ren-C's build process cannot be performed with Rebol2.  It requires R3-Alpha
+or Ren-C itself.  However, it can build using an old pre-open-source R3-Alpha A111.)*
 
 
 ## Methodology
