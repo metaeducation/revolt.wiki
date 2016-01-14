@@ -109,6 +109,15 @@ These warnings are disabled (manually in the makefile, at the moment):
 > -Wno-unused-variable -Wno-unused-parameter -Wno-long-long -Wno-switch
 
 
+## Does Ren-C use continuous integration?  (And is it building now?)
+
+Yes.  And... hopefully:
+
+[![Build Status](https://travis-ci.org/metaeducation/ren-c.svg?branch=master)](https://travis-ci.org/metaeducation/ren-c)
+
+^-- what does that say?
+
+
 ## If Ren-C is a library, why does it have an R3 console?
 
 Having a console built as part of the Ren-C process is an interim situation.  It's not clear how long it will be there, yet still it was enhanced with line continuations...because they were a user contribution which it seemed there was no harm in accepting.  *(Though it does then mean responding to bug reports in that code, but it's not much code.)*
