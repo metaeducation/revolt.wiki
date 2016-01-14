@@ -12,6 +12,8 @@ While to a casual observer it may seem that Ren-C has more kinds of crashes and 
 
 Unlike R3-Alpha, Ren-C *has* a debug build...and as a consequence can be hardened against mystery bugs.  So it is requested at this time that stakeholders do not turn off these additional alarms, checks, and reporting.  Leaving it in means that while you run, you are helping to give valuable feedback about anything suspicious going on.  These assertions help the big picture of making it easier to ["Modify with Confidence"](https://trello.com/c/27zkBP58)
 
+Users can confirm that not only has Ren-C fixed many outstanding issues, but that their crashing issues can be diagnosed and handled much more quickly--because the asserts pinpoint the problem as close to the source as possible.
+
 ## What explains the increase of the size of the R3 executable?
 
 > On the same OS (for example windows) R3 binaries size are increasing.
