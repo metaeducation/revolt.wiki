@@ -119,3 +119,10 @@ Beyond a few of the "R3-View" GUI parts that couldn't be factored out entirely y
 Also, see the question about the debug build.  You should be running a basic debug build, but there's little limits to how big a debug build can get, if you keep adding in instrumentation.  On one Kubuntu 64-bit machine on hand, r3 is `14944640 bytes`.  But that includes debug symbols, a zero optimization level (`-O0`) to aid in variable inspection and debugging, linking in the "address sanitizer" and "undefined behavior santitizer" [from Google](https://github.com/google/sanitizers), and the FFI.  After turning all those things off, the r3 that comes back is `818024 bytes`, FWIW.
 
 In any case, this question brings up an important point--which is that Ren-C is a developer oriented library in a state of development.  At present, one must know a bit about makefiles and C to really get into evaluating it.  By all means do feel free to gather data, but please DO ask questions before making assumptions (that's what this list is for).  If you *are* going to compare size or speed, do not do it without knowing what you're looking at.
+
+
+## How does Ren-C and Rebol relate to Red
+
+The [Red language project](http://www.red-lang.org/) has users in common with Ren-C, but no roadmap in common.  In particular, Red is focused on the turnkey experience for building GUIs on emerging platforms.  Its "full stack" agenda centers on implementing a Rebol2-like toolchain without C, but instead bootstrapped to a new systems-level language that is inspired by Rebol syntax.
+
+Discussion on the Red project [takes place on gitter.im](https://gitter.im/red/red).
