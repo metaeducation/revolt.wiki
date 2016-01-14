@@ -5,7 +5,7 @@
 
 ## What kind of question is okay to ask here?
 
-> There are no bad questions--only questions that will be edited out of this wiki and not answered *(or answered in chat)*.
+> There are no bad questions--only questions that will be edited out of this wiki and not answered *([or answered in chat](http://rebolsource.net/go/chat-faq))*.
 
 
 ## Are Ren-C and Rebol different languages?
