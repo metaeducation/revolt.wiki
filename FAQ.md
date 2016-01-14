@@ -8,6 +8,20 @@
 > There are no bad questions--only questions that will be edited out of this wiki and not answered *(or answered in chat)*.
 
 
+## Are Ren-C and Rebol different languages?
+
+The goal of Ren-C is not to be a language at all, but a temporary fork of the Rebol codebase which is re-incorporated into a formal notion of what "Rebol 3" is.
+
+
+## What does the name "Ren-C" mean?
+
+Given the decision for Rebol 3 files to be called `.reb` and with Red coming up with `.red`, an effort emerged to try and name the common LOADable file format that both languages used.  [Ren](https://github.com/humanistic/REN) was proposed, that it would be the language-agnostic form of the file (sort of like "JSON" or "XML").  It was suggested that there be loaders for the data format in other languages, similar to the [list available on json.org](http://www.json.org/).
+
+Since Red was calling its lower-level system implementation language "Red/System", the idea of calling the lower level library for processing Rebol data structures "Ren/C" arose.  The slash is somewhat problematic in file paths, and so it just became called Ren-C.
+
+Ultimately the goal is that Ren-C will not be something Rebol end-users will be aware of, but a library facing those building software that links to the evaluator.  So whether the name is catchy or not isn't very relevant.
+
+
 ## Is Ren-C compatible with R3-Alpha?
 
 The goal of Ren-C is to produce the best and most correct experience in the native code.  If a decision in R3-Alpha is questioned and reversed, it will be wrappers in usermode code which simulate the old behavior.  For aiding in porting, wrappers exist and can be invoked by running `do <r3-alpha>` *(in Ren-C, DO of a TAG! is planned to be handled as looking up that tag in the module library, to be converted into a URL to run)*.
@@ -17,6 +31,14 @@ Ren-C's ability to run much R3-Alpha code is a testament to Rebol's bendability 
 Yet philosophically, the belief of many is that Rebol 3 was not yet finished as a standard, and that the process of change picked up by the community was the beginning of that work.  Most clients requiring stability stuck with Rebol2, and there are very few "R3-Alpha only" projects of scale.  The ones that do exist are partners in developing Ren-C, so it really is the case that R3-Alpha compatibility is framed as a porting tool only.
 
 So there is no long term support plan for R3-Alpha on Ren-C.  Though the changes are #ifdef'd in the code at locations that could be selectively reversed by someone with the time or incentive to do it.
+
+
+## Where did the code for Ren-C come from?
+
+The Atronix/Saphirion build diverged from Rebol at a point in time prior to its release as an Apache-licensed open-source project.  Their build had a graphical user interface and several other additional features, but was only available for Windows and Linux.
+
+Ren-C split out a "Core" build from the Atronix/Saphirion branch, which runs as a console process and does not require GUI support.  Consequently, Ren-C brought all the non-GUI features added by Atronix and Saphirion to core builds for other systems (OS/X 32-bit and 64-bit, HaikuOS, Raspberry Pi, etc.)  It also allowed users who are not interested in the GUI to use lighter builds on Windows and Linux.
+
 
 ## What features does Ren-C have that R3-Alpha didn't?
 
@@ -61,6 +83,12 @@ It has additionally been built for:
 * HaikuOS 32-bit x86 (`OS_ID=0.5.75`)
 * SyllableOS Desktop 32-bit x86 (`OS_ID=0.14.01`)
 
+
+## What is Ren-C written in?
+
+R3-Alpha was published as a codebase that could build under ANSI C89, with some warnings.  It was then audited to build under strict ANSI C89, C99, and C11.  It also added the *option* to build as strict ISO C++98, C++11, and C++14.  The goal was to take advantage of stronger type-checking and metaprogramming, while still retaining the ability to do a complete build on very old compilers when `__cplusplus` is not defined.
+
+Besides building under these ranges of languages, Ren-C can do so under both GCC and Clang with zero warnings (with as strict warnings as reasonable).  Significant changes were required from R3-Alpha's code to do this.  which are being given heavy thought on how to make things simpler, clearer, and better-checked.  Across the board the code is more readable than what came in, with notable simplifications and improved checks.
 Here are the warnings enabled (manually in the makefile, at the moment):
 
 > --pedantic -Wextra -Wall -Wchar-subscripts -Wwrite-strings
