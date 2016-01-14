@@ -121,7 +121,7 @@ Also, see the question about the debug build.  You should be running a basic deb
 In any case, this question brings up an important point--which is that Ren-C is a developer oriented library in a state of development.  At present, one must know a bit about makefiles and C to really get into evaluating it.  By all means do feel free to gather data, but please DO ask questions before making assumptions (that's what this list is for).  If you *are* going to compare size or speed, do not do it without knowing what you're looking at.
 
 
-## How does Ren-C and Rebol relate to Red
+## How do Ren-C (and Rebol) relate to Red?
 
 The [Red language project](http://www.red-lang.org/) has users in common with Ren-C, but no roadmap in common.  In particular, Red is focused on the turnkey experience for building GUIs on emerging platforms.  Its "full stack" agenda centers on implementing a Rebol2-like toolchain without C, but instead bootstrapped to a new systems-level language that is inspired by Rebol syntax.
 
