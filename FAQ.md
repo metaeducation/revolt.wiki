@@ -33,7 +33,7 @@ The goal of Ren-C is to produce the best and most correct experience in the nati
 
 *(In Ren-C, DO of a TAG! is planned to be handled as looking up that tag in the module library, to be converted into a URL to run.)*
 
-Ren-C's ability to run much R3-Alpha code is a testament to Rebol's bendability as a language--to be able to undergo a deep restructuring yet still be made to run old code.  However, there are some changes that are part of evaluation and will not be able to be addressed in this way.  Fortunately there aren't that many changes in this category, and (for instance) R3-GUI is running under Ren-C.
+Ren-C's ability to run much R3-Alpha code is a testament to Rebol's bendability as a language--to be able to undergo a deep restructuring yet still be made to run old code.  However, there are some changes that are part of evaluation and will not be able to be addressed in this way.  Fortunately there aren't that many changes in this category, and (for instance) an experimental R3-GUI is already running under Ren-C in the compatibility mode.
 
 Yet philosophically, the belief of many is that Rebol 3 was not yet finished as a standard, and that the process of change picked up by the community was the beginning of that work.  Most clients requiring stability stuck with Rebol2, and there are very few "R3-Alpha only" projects of scale.  The ones that do exist are partners in developing Ren-C, so it really is the case that R3-Alpha compatibility is framed as a porting tool only.
 
