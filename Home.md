@@ -31,6 +31,10 @@ usage between the [mainline builds][3], community builds, and those made by
 [5]: http://www.atronixengineering.com/downloads
 [6]: http://development.saphirion.com/rebol/saphir/
 
+Please visit the FAQ, and feel free to add your own questions to the bottom of the
+list for review:
+
+https://github.com/metaeducation/ren-c/wiki/FAQ
 
 ## Community
 
@@ -181,12 +185,6 @@ they're building in a more rigorous compilation environment, and have already
 been organized a bit.  So they can be studied for the proper model of extension
 and extraction, starting from a basis of code that does function.
 
-
-## Community
-
-Discussion for this project is on StackOverflow Chat.
-
-http://rebolsource.net/go/chat-faq
 
 -------------------------------------------------------------------------------margin->|
 
