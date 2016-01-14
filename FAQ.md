@@ -82,6 +82,8 @@ As of 16-Jul-2015, Ren-C has been verified as reaching the goal of building acro
 * Windows 64-bit x86 (`OS_ID=0.3.40`)
 * OS/X 32-bit x86 (`OS_ID=0.2.05`)
 * OS/X 64-bit x86 (`OS_ID=0.2.40`)
+* Android-ARM (`OS_ID=0.13.1`)
+* Android5-ARM (`OS_ID=0.13.2`)
 
 It has additionally been built for:
 
