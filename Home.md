@@ -32,7 +32,7 @@ usage between the [mainline builds][3], community builds, and those made by
 [6]: http://development.saphirion.com/rebol/saphir/
 
 Please visit the FAQ, and feel free to add your own questions to the bottom of the
-list for review:
+list:
 
 https://github.com/metaeducation/ren-c/wiki/FAQ
 
