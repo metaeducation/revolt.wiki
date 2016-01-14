@@ -24,7 +24,11 @@ Ultimately the goal is that Ren-C will not be something Rebol end-users will be 
 
 ## Is Ren-C compatible with R3-Alpha?
 
-The goal of Ren-C is to produce the best and most correct experience in the native code.  If a decision in R3-Alpha is questioned and reversed, it will be wrappers in usermode code which simulate the old behavior.  For aiding in porting, wrappers exist and can be invoked by running `do <r3-alpha>` *(in Ren-C, DO of a TAG! is planned to be handled as looking up that tag in the module library, to be converted into a URL to run)*.
+The goal of Ren-C is to produce the best and most correct experience in the native code.  If a decision in R3-Alpha is questioned and reversed, it will be wrappers in usermode code which simulate the old behavior.  For aiding in porting, wrappers exist and can be invoked by running:
+
+    do <r3-alpha>
+
+*(In Ren-C, DO of a TAG! is planned to be handled as looking up that tag in the module library, to be converted into a URL to run.)*
 
 Ren-C's ability to run much R3-Alpha code is a testament to Rebol's bendability as a language--to be able to undergo a deep restructuring yet still be made to run old code.  However, there are some changes that are part of evaluation and will not be able to be addressed in this way.  Fortunately there aren't that many changes in this category, and (for instance) R3-GUI is running under Ren-C.
 
