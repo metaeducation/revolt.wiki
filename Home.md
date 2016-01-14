@@ -116,30 +116,30 @@ codebase of 12-Dec-2012) are:
 * Working definitionally-scoped returns in functions.
 
 * HTTPS support as a protocol written in Rebol code, empowered by underlying
-cryptography libraries incorporated the C code.  (Originally contributed by
-Saphirion.)
+cryptography libraries incorporated the C code.  *(Originally contributed by
+Saphirion.)*
 
 * A foreign function interface
 (["FFI"](https://en.wikipedia.org/wiki/Foreign_function_interface)), which
 allows Rebol to load a shared library and then directly call functions in it.
 This implementation is based on [libffi](http://sourceware.org/libffi/),
 and brings new datatypes for interfacing with native libraries, such as
-LIBRARY!, ROUTINE!, and STRUCT!.  (Originally contributed by Atronix.)
+LIBRARY!, ROUTINE!, and STRUCT!.  *(Originally contributed by Atronix.)*
 
 > Note: Building Ren-C with the FFI currently requires additional steps or
 > package, installation, as the FFI library has not been extracted into code
 > following Rebol's build process.
 
 * `CALL` with support for standard input/output redirection (also known as
-`/INPUT`, `/OUTPUT`, and `/ERROR`).  (Originally contributed by Atronix.)
+`/INPUT`, `/OUTPUT`, and `/ERROR`).  *(Originally contributed by Atronix.)*
 
-* UDP Network Scheme (Originally contributed by Atronix.)
+* UDP Network Scheme *(Originally contributed by Atronix.)*
 
-* Serial port support on Linux and Windows.  (Originally written by Carl
-Sassenrath, completed & integrated by Joshua Shireman, extended by Atronix.)
+* Serial port support on Linux and Windows.  *(Originally written by Carl
+Sassenrath, completed & integrated by Joshua Shireman, extended by Atronix.)*
 
 * Ability to make use of native 64-bit math builtins provided by the
-compiler/math library, where available.  (Originally contributed by Atronix.)
+compiler/math library, where available.  *(Originally contributed by Atronix.)*
 
 
 ## Platforms
