@@ -12,13 +12,19 @@ Having a console built as part of the Ren-C process is an interim situation.  It
 
 Keeping the familiar R3-Alpha console alive helps make existing users more able to see the benefits of the work and use it as a replacement.  Having it as part of the build process keeps the turnkey build working and letting people clone/download only one repository instead of building the library and then the console.
 
-But the R3-Alpha console isn't much, and a real answer should be that Rebol code get access to direct writing of terminal codes or Windows console calls, so that the console people use can be maintained and enhanced by Rebol programmers.  As a glimpse of the direction, it has been shown that a functional multi-line editor can be written as tersely as:
+But the R3-Alpha console isn't much, and a real answer should be that Rebol code get access to direct writing of terminal codes or Windows console calls, so that the console people use can be maintained and enhanced by Rebol programmers.  As a glimpse of the direction, [it has been shown](http://chat.stackoverflow.com/transcript/message/27539661#27539661) that a basic multi-line editor can be written as tersely as:
 
-    do rejoin collect [until [also empty? keep input keep newline]]
+    forever [
+        do form collect [
+            while [not empty? keep input] [
+                keep newline
+            ]
+        ]
+    ]
 
-Ren-C offers an ability to fully transport all raw bytes (not just UTF-8) to the standard output, which could be used to do cursor control on terminals that required it.  And with FFI (or just a few specialized hooks) the Windows console code could be called too.  So that is the future direction for main text console development--to be written in Rebol and not in C.
+So considering that, Ren-C offers an ability to fully transport all raw bytes (not just UTF-8) to the standard output, which could be used to do cursor control on terminals that required it.  And with FFI (or just a few specialized hooks) the Windows console code could be called too.  So that is the future direction for main text console development--to be written in Rebol and not in C.
 
-Either way, overall expected that the responsibility for console maintenance will go to other projects.  This would mean being given back back to serve as the guts of a "Rebol" branded console experience, plus others like [Ren Garden](http://rencpp.hostilefork.com/) and [R3/View](http://www.atronixengineering.com/downloads).
+But either way, overall expected that the responsibility for console maintenance will go to other projects.  This would mean being given back back to serve as the guts of a "Rebol" branded console experience, plus others like [Ren Garden](http://rencpp.hostilefork.com/) and [R3/View](http://www.atronixengineering.com/downloads).
 
 ## I'm seeing "assertion" crashes in Ren-C that were never in R3-Alpha, is it more brittle?
 
