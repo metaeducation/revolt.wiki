@@ -2,9 +2,44 @@
 
 > This is a page where FAQ questions will be answered.  Add a question and, if you feel you know the answer to it, the answer as well.  (It's a wiki, so [Be Bold](https://en.wikipedia.org/wiki/Wikipedia:Be_bold))
 
+
 ## What kind of question is okay to ask here?
 
 > There are no bad questions--only questions that will be edited out of this wiki and not answered *(or answered in chat)*.
+
+
+## What platforms does Ren-C run on?
+
+In theory Ren-C can be built for any platform that has support for ANSI C89 *(with the caveat that the compiler also support C++ style `// comments`... though one could easily strip all the comments out if one wanted to and then build)*.
+
+As of 16-Jul-2015, Ren-C has been verified as reaching the goal of building across the standards-compliant spectrum of C or C++ without warnings on these desktop platforms:
+
+* Linux 32-bit x86 (`OS_ID=0.4.04`)
+* Linux 64-bit x86 (`OS_ID=0.4.40`)
+* Windows 32-bit x86 (`OS_ID=0.3.01`)
+* Windows 64-bit x86 (`OS_ID=0.3.40`)
+* OS/X 32-bit x86 (`OS_ID=0.2.05`)
+* OS/X 64-bit x86 (`OS_ID=0.2.40`)
+
+It has additionally been built for:
+
+* Linux 32-bit ARM, on Raspberry Pi (`OS_ID=0.4.20`)
+* OS/X 32-bit PowerPC (`OS_ID=0.2.04`)
+* HaikuOS 32-bit x86 (`OS_ID=0.5.75`)
+* SyllableOS Desktop 32-bit x86 (`OS_ID=0.14.01`)
+
+Here are the warnings enabled (manually in the makefile, at the moment):
+
+> --pedantic -Wextra -Wall -Wchar-subscripts -Wwrite-strings
+> -Wdeclaration-after-statement -Wundef -Wformat=2 -Wdisabled-optimization
+> -Wcast-qual -Wlogical-op -Wstrict-overflow=5 -Wredundant-decls -Woverflow
+> -Wpointer-arith -Wall -Wparentheses -Wmain -Wsign-compare -Wtype-limits
+> -Wpointer-sign
+
+These warnings are disabled (manually in the makefile, at the moment):
+
+> -Wno-unused-variable -Wno-unused-parameter -Wno-long-long -Wno-switch
+
 
 ## If Ren-C is a library, why does it have an R3 console?
 
