@@ -21,7 +21,7 @@ Bindings into OBJECT! are specific in R3-Alpha:
 
 The ability of blocks of code to retain the meaning behind their binding when passed to functions is a cornerstone of the function of Rebol.  It is the reason why users can do things like write control constructs as functions, and use words that are the same as the words in code blocks passed to them to execute.
 
-Continuing the example above:
+Continuing the example above *(where `word` holds a copy of the WORD! `foo` that has been bound into obj, and hence has the value of 20)*...
 
     >> test: func [arg /local foo] [
         foo: 10
