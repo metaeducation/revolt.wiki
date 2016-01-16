@@ -103,7 +103,7 @@ An additional feature of CLOSURE! was that the bindings would persist even when 
 
 # The dark side of CLOSURE!
 
-While CLOSURE! may seem like a sizable improvement, it wasn't adopted as a full replacement for FUNCTION!.  The reason wasn't that FUNCTION's properties were generally desirable, but because of the relative inefficiency.  How CLOSURE! worked was a relatively simple implementation: it was creating an OBJECT! context on every call, and then deep copying the body and rebinding it to that object.
+While CLOSURE! may seem like a sizable improvement, it wasn't adopted as a full replacement for FUNCTION!.  The reason wasn't that FUNCTION's properties were generally desirable, but because of the relative inefficiency.  How CLOSURE! worked was a brute force implementation: it was creating an OBJECT! context on every call, and then deep copying the body and rebinding it to that object.
 
 To put in perspective what the efficiency differential is, this is essentially what CLOSURE! behaved like:
 
