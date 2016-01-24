@@ -131,7 +131,9 @@ What the "unsolvable problem" was is essentially the idea of it being impossible
 
 The pattern of bits representing that word lived in the body of another pattern of bits representing the series *(and all the other values around the word)*.  With the implementation working how it did, with a single copy of the series in a function body you had to interpret the bits in one single way.  You could pick the most recent function call, the oldest one, or pick one at random.  But without some other clue of context, those four pieces of information meant effectively one thing.
 
-For the "statement of the obvious": any plan for specificity in such a situation must involve creating a kind of function-relative binding.  The relatively bound words would lay dormant in the body, then become made specific when re-assembled with context information that would come from...somewhere else.  The question was always how to make the reassembly process lighter-weight than deep copying the body, and how to make it work at all in Rebol's basic mechanics.
+For the "statement of the obvious": any plan for specificity in such a situation must involve creating a kind of function-relative binding.  The relatively bound words would lay dormant in the body, then become made specific when re-assembled with context information that would come from...somewhere else.
+
+If the "somewhere else" is the current stack state, then that won't give a word a stable identity.  The "somewhere else" has to encode a specific function invocation.  The question was always how to make the association of a function invocation with that word lighter than CLOSURE!'s *"copy the whole body and thus make new words every call"*.  :-/
 
 # A New Kind of Context: FRAME!
 
