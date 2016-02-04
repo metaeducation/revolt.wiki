@@ -1,4 +1,4 @@
-*(**NOTE:** This is the start of a document that is trying to move notes out of the implementation.  It is a work in progress.)*
+*(NOTE: This is the start of a document that is trying to move notes out of the implementation.  It is a work in progress.)*
 
 R3-Alpha was written with the intent to build under ANSI C89, maintaining the ability to build on a wide range of legacy systems.  Though a seemingly archaic requirement in 2016, the unique nature of the project's mission has kept it going.  The objective is that the "footprint" of the system--including the toolchain used in its bootstrap--stay within certain limits of overall complexity.
 
