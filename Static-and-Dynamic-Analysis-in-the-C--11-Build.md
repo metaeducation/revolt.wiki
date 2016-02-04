@@ -16,9 +16,11 @@ This wiki is to document the nature of these additional checks.
 
 ## C++11 is Required for the Checks
 
-While the C build tries to support very old compilers, the C++ checks do not.  While the codebase will compile as C++98, this will not trigger any of the new behaviors.  Only a DEBUG build using `--std=c++11` (or later) will get the classes.
+While the C build tries to support very old compilers, the C++ checks do not.  The codebase will still compile as C++98...it just won't trigger any of the special behaviors.  Only a DEBUG build using `--std=c++11` (or later) will get the classes.
 
-In other words, the checks are effectively an "instrumented build".  And as a form of instrumentation, they are not designed to be used in deployment.  The latest-and-greatest tools available to developers are expected to be at hand for those wishing to use this feature.
+The way to think of checks is that they are effectively an "instrumented build".  And as a form of instrumentation, they are not intended to be used in deployment.  It's for development only, and the latest-and-greatest tools available to developers are expected to be at hand for those wishing to use the checks.
+
+*(Note: It wouldn't necessarily be hard to have conditional usage of C++11 features to make most of it work in C++98, there's just little point in the added complexity and `#ifdef`s.)*
 
 ## REBVAL vs. REBVAL(*) 
 
