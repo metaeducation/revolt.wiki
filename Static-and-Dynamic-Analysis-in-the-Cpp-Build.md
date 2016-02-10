@@ -67,21 +67,7 @@ Though it is a slight burden to have to use it, the ability to solve complex pro
 
 ## RELVAL
 
-**SOURCE NOTES, OVERLAP WITH SPECIFIC BINDING WIKI, EDIT **
-
-> One of Rebol's longstanding problems was how to have a single copy of a function body, yet have the words bound in that body on each invocation locate the instance of the function's words that invocation meant.
-
-> The efficient way that had undesirable properties was just to assume the only words you'd ever look up would be for the most recent call on the stack.  This undermined definitional scoping.  Recursive instances lost their guarantees on the idea that passing raw material of blocks with words in them would have fidelity in keeping those words bound to what they meant to them and values they should look up to when the block was built.  Rebol's 'selling point' of being able to pass code around and have the bindings stick (unless explicitly rebound) was lost.
-
-> The inefficient way was to deep copy the function body and rebind the words in it on every invocation to an object that was also created uniquely for that invocation.  This was extra work and created a lot of extra series to be GC'd, inducing a lot of garbage.
-
-> Ren-C's plan uses a single deep copy for function bodies for every instance. To get the requisite unique information for differentiating these common bodies between instances, an extra piece of context information is slipped into the REBVALs, which previously only carried a series handle and an index.  Using free extra space in that REBVAL, the context can be kept along with the series for anyone who enumerates it (and enumerating series is how essentially all REBVALs are reached in user code). 
-
-> A REBVAL which holds information called a WORD! which does not hold the precise binding to where it can find its instance information is said to be "*relatively* bound".
-
-## Indexor
-
-*(TBD: Explain Indexor)*
+## TBD: EXPLAIN INDEXOR
 
 ## Addendum
 
