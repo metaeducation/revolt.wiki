@@ -22,52 +22,50 @@ The way to think of checks is that they are effectively an "instrumented build".
 
 *(Note: It wouldn't necessarily be hard to have conditional usage of C++11 features to make most of it work in C++98, there's just little point in the added complexity and `#ifdef`s.)*
 
-## REBVAL vs. REBVAL(*) 
+## TYPE* vs. TYPE(*) - "AUGMENTED" POINTERS 
 
 There is an unavoidable aspect of the C++ build being able to instrument Rebol's C codebase.  This is that if it wants to inject a "smart pointer" behavior onto what the C code would have handled as a "raw pointer", the way the pointer is declared must be changed.
 
 If the original code says:
 
-     REBVAL *value;
+     TYPE *value;
 
-Then there is way to `#define REBVAL` so that statement would be the definition of a class variable, it will always be a raw pointer.  Though if you were going to be ridiculous, you might be able to turn it into a statement.  :-/
+Then there is way to `#define TYPE` so that statement would be the definition of a class variable, it will always be a raw pointer.
 
-    #include <stdio.h>
+> Note: If you were going to be ridiculous, you might be able to turn it into a statement.  :-/
+>
+>     #include <stdio.h>
+> 
+>     #define TYPE int temp = 5; int *value = &temp; bar =
+>
+>     int main(int argc, char* argv[]) {
+>         int bar;
+>         TYPE *value;
+>         printf("bar=%d\n", bar); // prints bar=5
+>         return 0;
+>     }
 
-    #define REBVAL int temp = 5; int *value = &temp; bar =
-
-    int main(int argc, char* argv[]) {
-        int bar;
-        REBVAL *value;
-        printf("bar=%d\n", bar); // prints bar=5
-        return 0;
-    }
-
-So if `REBVAL *` cannot become an "augmented pointer" class without changing the sites of invocation, how might it be changed?  One possibility would be to put the pointer in the type:
+So if `TYPE *` cannot become an "augmented pointer" class without changing the sites of invocation, how might it be changed?  One possibility would be to put the pointer in the type:
 
     #ifdef __cplusplus
-        typedef class Rebval_Pointer REBVAL_P; // PVALUE, PREBVAL, etc.
+        typedef class Type_Pointer TYPE_P; // or PTYPE, etc.
     #else
-        typedef struct Reb_Value *REBVAL_P;
+        typedef struct Some_Type *TYPE_P;
     #endif
 
-On the surface that's not so terrible.  But it has a problem in terms of the interactions with `const`.  Once you typedef a pointer, you can't put the `const` into it... so a `const REBVAL_P` would not be what is meant today as a `const REBVAL *`...it would be a `REBVAL * const`.  In other words: the pointer itself would be unchangeable, not the fields of the value it pointed to.
+On the surface that's not so terrible.  But it has a problem in terms of the interactions with `const`.  Once you typedef a pointer, you can't put the `const` into it... so a `const TYPE_P` would not be what is meant by a `const TYPE *`...it would be a `TYPE * const`.  In other words: the pointer itself would be unchangeable, not the fields of the value it pointed to.
 
 http://stackoverflow.com/a/8504502/211160
 
-Getting past this problem could be done by naming the const versions as well (`REBVAL_P` vs `REBVAL_CP`).  Or a parameterized macro could be used (`P(REBVAL)` vs. `P(const REBVAL)`).
+Getting past this problem could be done by naming the const versions as well (`TYPE_P` vs `TYPE_CP`).  Or a parameterized macro could be used (`P(TYPE)` vs. `P(const TYPE)`).
 
-Ren-C chooses a more "edgy" way of doing it--with `REBVAL(*)` and `REBVAL(const *)`.  Keeping the asterisk in the syntax helps make it more obvious that it's not a function call, though context should also make that obvious:
+For augmenting pointers, Ren-C chooses a more "edgy" way of doing it--with `TYPE(*)` and `TYPE(const *)`.  Keeping the asterisk in the syntax helps make it more obvious that it's not a function call, though context should also make that obvious:
 
-    REBVAL(*) value = NULL;
+    TYPE(*) value = NULL;
 
-Though it is a slight burden to have to use it, the ability to solve complex problems in the language hinges upon static and dynamic analysis based on this.  In particular, read:
+Though it is a slight burden to have to use it, the ability to solve complex problems in the language hinges upon static and dynamic analysis based on this.
 
-[Relative Binding and FRAME! Internals](https://github.com/metaeducation/ren-c/wiki/Relative-Binding-and-FRAME!-Internals)
-
-## RELVAL
-
-## TBD: EXPLAIN INDEXOR
+## TBD: MOVE MORE EXPLANATORY NOTES HERE
 
 ## Addendum
 
