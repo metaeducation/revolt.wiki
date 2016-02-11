@@ -38,9 +38,9 @@ Continuing the example:
 
 The sum comes from 10 and 20.  Nothing had acted on `arg` to rebind it from the understanding of where it should look for the "var" it was was bound to when the caller set it.  So two distinct values could be found through the binding.
 
-# "Dynamic" Binding in R3-Alpha
+# "Dynamic" Binding in Rebol2/R3-Alpha
 
-A FUNCTION! could serve as a binding target in R3-Alpha.  But these functions were not "specifically" bound, they were "dynamically" bound.  This meant no matter how many instances were running at a time, the words bound in that function would only look up their vars in the *most recent invocation*:
+A FUNCTION! could serve as a binding target in both Rebol2 and R3-Alpha.  But these functions were not "specifically" bound, they were "dynamically" bound.  This meant no matter how many instances were running at a time, the words bound in that function would only look up their vars in the *most recent invocation*:
 
     >> foo: function [x code] [
         append code [print x]
