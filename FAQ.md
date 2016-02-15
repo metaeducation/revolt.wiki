@@ -127,7 +127,7 @@ Having a console built as part of the Ren-C process is an interim situation.  It
 Keeping the familiar R3-Alpha console alive helps make existing users more able to see the benefits of the work and use it as a replacement.  Having it as part of the build process keeps the turnkey build working and letting people clone/download only one repository instead of building the library and then the console.  But as a glimpse of future direction, consider that [it has been shown](http://chat.stackoverflow.com/transcript/message/27539661#27539661) that a basic multi-line editor can be written as tersely as:
 
     forever [
-        do form collect [
+        do rejoin collect [
             while [not empty? keep input] [
                 keep newline
             ]
