@@ -42,9 +42,13 @@ At this point, it would be fair to say that some critical Ren-C features (e.g. [
  
 When Rebol's "R3-Alpha" codebase was released 12-Dec-2012, it was billed as *mostly* C89-compatible...which is to say that it could be built with compilers that obeyed a specification formally published in 1989.  *(Some compilers had the features prior to that.)*  Yet immediately obvious was the use of "C++-style" comments, e.g. `// comment` instead of `/* comment */`, which was not adopted formally by C until 1999.
 
-On the question, [Carl Sassenrath said](http://www.rebol.com/cgi-bin/blog.r?view=0515#comments): "In the past it's been determined by practicality: what actually works over the widest range. (I can usually port REBOL3/core to any target machine in 5 minutes.)"  He agreed that "many of the C++isms are nice, but can dramatically reduce portability to older boxes. It's a balancing act."
+On the question, [Carl Sassenrath said](http://www.rebol.com/cgi-bin/blog.r?view=0515#comments):
 
-Since the decision arose pragmatically, there was no standard to declare.  So when Ren-C was started, it whipped the code into shape for C89 compliance, which could be checked with GCC's `--std=c89 --pedantic` switch.  Every warning was attended to, and that included things like adhering to the [509 character maximum for string literals](http://stackoverflow.com/questions/11488616/) in generated code.
+> *"In the past it's been determined by practicality: what actually works over the widest range. (I can usually port REBOL3/core to any target machine in 5 minutes.)"*
+>
+> *"This hasn't been easy, and it's why there are various C restrictions. I agree... many of the C++isms are nice, but can dramatically reduce portability to older boxes. It's a balancing act."*
+
+Since the decisions arose pragmatically, there was no standard to point to.  So when Ren-C was started, it whipped the code into shape for C89 compliance, which could be checked with GCC's `--std=c89 --pedantic` switch.  Every warning was attended to, and that included things like adhering to the [509 character maximum for string literals](http://stackoverflow.com/questions/11488616/) in generated code.
 
 There were two exceptions of features that are *not* in the C89 standard which were left in early Ren-C:
 
