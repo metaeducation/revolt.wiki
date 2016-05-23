@@ -23,9 +23,9 @@ The practice of building C programs as C++ may sound strange, but it is not.  In
 
 > C rule summary:
 > 
-> CPL.1: Prefer C++ to C
-> CPL.2: **If you must use C, use the common subset of C and C++, and compile the C code as C++**
-> CPL.3: If you must use C for interfaces, use C++ in the code using such interfaces
+> * CPL.1: Prefer C++ to C
+> * CPL.2: **If you must use C, use the common subset of C and C++, and compile the C code as C++**
+> * CPL.3: If you must use C for interfaces, use C++ in the code using such interfaces
 
 For Ren-C, the advantages started out small--with enhanced cases of type checking.  Eventually this grew into more serious usage as a static analysis tool.
 
