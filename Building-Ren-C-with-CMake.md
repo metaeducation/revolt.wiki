@@ -11,6 +11,7 @@ It's part of the Rebol philosophy to remain capable of building the core interpr
 ## Native build (Unix Makefiles):
 
 `$ mkdir build`
+
 `$ cmake [options] /path-to-ren-c/make`
 
 Options support:
