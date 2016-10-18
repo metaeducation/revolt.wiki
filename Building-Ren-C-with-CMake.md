@@ -10,8 +10,8 @@ It's part of the Rebol philosophy to remain capable of building the core interpr
 
 ## Native build (Unix Makefiles):
 
-   $ mkdir build
-   $ cmake [options] /path-to-ren-c/make
+`$ mkdir build`
+`$ cmake [options] /path-to-ren-c/make`
 
 Options support:
 
@@ -19,13 +19,13 @@ Options support:
 * `R3_EXTERNAL_FFI`: build with libffi provided by the system
 * `R3_OS_ID`: the OS_ID with which Rebol 3 is to build
 
-    $ make -j8 r3-core
+`$ make -j8 r3-core`
 
 ## Cross-compile for Windows from Linux (mingw64)
 
 Just change the cmake step to include the toolchain file, e.g. for 32-bit windows executable:
 
-    $ cmake [options] /path-to-ren-c/make -DCMAKE_TOOLCHAIN_FILE=/path-to-ren-c/make/Toolchain-cross-mingw32-linux.cmake
+`$ cmake [options] /path-to-ren-c/make -DCMAKE_TOOLCHAIN_FILE=/path-to-ren-c/make/Toolchain-cross-mingw32-linux.cmake`
 
 ## Cross-compile for Android from Linux
 
