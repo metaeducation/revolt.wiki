@@ -2,11 +2,11 @@
 
 In Rebol, **"Binding"** is property of ANY-WORD! values (like `foo`, `foo:`, `:foo`, etc.) that connects them to a storage location where that word's value may be "looked up".  These binding locations are essentially dictionaries.  They match the **"Key"** *(the symbol value assigned to the word)* with a slot of memory suitable for holding any kind of Rebol value, known as the **"Var"**.
 
-Ren-C formalizes the name for the category of values that may serve as binding targets (e.g. OBJECT!, PORT!, MODULE!, ERROR!) as being called **"Contexts"**.  It also adds another called FRAME!.  This article is a work in progress, intending to discuss history and motivation, and the essential mechanics of a solution currently under development.
+Ren-C formalizes the name for the category of values that may serve as binding targets (e.g. OBJECT!, PORT!, MODULE!, ERROR!) as being called **"Contexts"**.  It also adds another called FRAME!.
 
 # Specific Binding
 
-The Ren-C term for bindings that connect a word *persistently* to a fixed variable slot as **"Specific"** bindings.  If the value is updated through one word with a specific binding, then another word with that specific binding will always see that update.
+The Ren-C term for bindings that connect a word *persistently* to a fixed variable slot is **"Specific" binding**.  If the value is updated through one word with a specific binding, then another word with that specific binding will always see that update.
 
 Bindings into OBJECT! are specific in R3-Alpha:
 
@@ -145,16 +145,12 @@ This implied that FRAME!'s implementation shouldn't (and couldn't) just be the c
 
 # From Relative to Specific
 
-If the bindings of words representing function arguments and locals were relatively bound to a function, it would be bringing that together with a FRAME! that would make them specific.  These specifically bound words couldn't be put into the series representing the body of the function because it needed to be used by other invocations.  So how would they work?
+If the bindings of words representing function arguments and locals were relatively bound to a function, it would be bringing that together with a FRAME! that would make them specific.  These specifically bound words couldn't be put into the series representing the body of the function because it needed to be used by other invocations.  So instead it was threaded through the call stack as a supplementary pointer.
 
-The idea became that there would exist for each word in a FRAME! a "specific word proxy" pointer.  When iterating an array the specific means of looking up a binding would be disabled on elements unless they had been run through a "Specific()" function to couple them with a FRAME!...and the pointer that would be returned to the after Specific() would be to the proxy word that was navigated to.  This word would be good enough to pass around for processing to comparison routines or variable fetching routines, yet at the same time "disconnected" from the location in the series where its relative word lived.
-
-Beyond all the other challenges, this was now introducing a new dichotomy in REBVALs.  There would now be "RELVALs" (?)...values that hadn't gone under scrutiny for whether they needed to be reunited with a frame to be meaningful.  And once specified there would be "SPCVALs" (?), which may be completely different pointers.  Which routines would require which?  It would be easy to have flags for runtime checking, but without compile-time checking how could the generic flow of REBVALs in the program be analyzed to head off wayward runtime errors?
+This introduced a new dichotomy in value cells.  There would now be "RELVALs" ...values that hadn't gone under scrutiny for whether they needed to be reunited with a frame to be meaningful.  And once specified they would become "REBVALs".  The specification process would begin at the root of the execution of a function body, and as the process of digging in with recursive evaluation happened, this would progressively reify the function-relative cells into frame-specific cells in stack variables...one layer at a time.
 
 # Enter C++11 for static analysis
 
 One of the tools in Ren-C's arsenal is having been brought up to speed for building under compilers like ANSI-C 89 as well as under C++11 and beyond.  Although it involves know-how and contorting C++ in funny ways, it is possible to build constructs that allow the adding of very sophisticated checks to C programs without necessarily requiring them to change the source as its compiled in C89.
 
 Having the tool and the experience available, it seemed the only way to retrofit a codebase like Rebol for a feature this drastic would be with the help of a C++ build pointing out any flaws.  But the goal was to make the changes and rules reasonable enough that they could still be reasonably modified under C, just more manually.
-
-What precipitated were the creation of new classes that would be synonyms for `REBVAL*`in the C build, but instead of raw pointers in the C++ build would enforce policies and correctness.  This is at the core of the solution, which will be elaborated further into the implementation.
