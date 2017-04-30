@@ -16,7 +16,6 @@ Click on the __Encrypt__ button and copy the  _Encrypted data:_ value to .travis
 
 Click on the __Encrypt__ button and copy the _Encrypted data:_ value to .travis.yml so that it looks like the code below
 
-`
 
     env:
         global:
@@ -28,15 +27,15 @@ Click on the __Encrypt__ button and copy the _Encrypted data:_ value to .travis.
          # travis encrypt AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
          #
          - secure: "IlBRG9mRM0BDtb9ZJDKl4QVRjs/e3KxvjEdVS9e8+PlGq+xMDVGQdje9WOED/bhTcoAYabhLKkXY8YZg6rlVj4ecyjjmZRfPA4D9YVMVHZVNldLX9Ed79Kv95dTvFdn6xl9Tbk/CEqtxfDwcN2hZqv9M3TXN2+sKzny6p4ENc8O7sz0Stb4GyFgPdWSIs4SZv/r8/feMgWiUx+q1NFFarMmFsLtKVuiPIyoU6fGW1zZPyh10jKuhi9GYBStcMHIWqvU+9+jbqchMJT1t/1fyEf0fJokNMH2KXCVDbsu7nKhaVZbIxirLdZNicKfzype1uRgzAB/Crpup+TwnINd17HPSqjCnqntuS+pO0mIRcXVhNSE8TG9S8x4N0pgtKYHKyfAjElmjLwPfoMhu5VlZishn6heeUALbQ7y44YwWwG8EoW4PnRFIGg7V4EjlHJkcmDhJWrZX2hVvSGJ72lFhHXFMcr+VKhXWlmK97XdFAz/c/LlSyyrmKtIE6W5kwhJC8bbrpETA/wQ9pP3WEVY28bka24LqI1g0hiDn7cyXae7Ikss36Y8eB/9/00EovCPHw1o+dyenXI10Q8+yorQ42xrjo1bXuYRohCvI+FmV4XFLkJ+c6wDTSKhJTcUhZsQva2F0ipeyqhGQQGkLiZ8BvdoSPHHBx2odikgho9VQZ48="
-` 
+ 
 
 These variables (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY) and  are then used in the deployment section as below
 
 
-   deploy:
-    provider: s3
-    access_key_id: $AWS_ACCESS_KEY_ID
-    secret_access_key: $AWS_SECRET_ACCESS_KEY
-    bucket: $AWS_S3_BUCKET_NAME
-    skip_cleanup: true
-    upload-dir: travis-builds
+    deploy:
+     provider: s3
+     access_key_id: $AWS_ACCESS_KEY_ID
+     secret_access_key: $AWS_SECRET_ACCESS_KEY
+     bucket: $AWS_S3_BUCKET_NAME
+     skip_cleanup: true
+     upload-dir: travis-builds
