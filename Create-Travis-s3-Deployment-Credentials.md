@@ -39,3 +39,5 @@ These variables (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY) and  are then used in
      bucket: $AWS_S3_BUCKET_NAME
      skip_cleanup: true
      upload-dir: travis-builds
+
+See also [here](http://stackoverflow.com/questions/42525861/how-to-encrypt-your-travis-keys/42547424#42547424)
