@@ -99,8 +99,4 @@ In terms of newer compilers, C++14 and C++17 have been tested and work under GCC
 
 ## Can a C-built Ren-C library work with a C++-built one?
 
-Link-wise, there are the unavoidable `#ifdef __cplusplus` with `extern "C" {...}` bits to make C++ products linker-compatible with C clients:
-
-http://stackoverflow.com/questions/1041866/
-
-At present, a debug version of the code built as C++ will be incompatible with either a C or C++ release build, due to the needs of the runtime assertions.  If this becomes a problem it could be worked around, by having the C++ assertions respond to a disablement trigger at runtime when used with un-instrumented code.
+When the C++ checks were first introduced, there was no formal policy requiring link-compatibility.  This was later changed, so it should not make a difference.
