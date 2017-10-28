@@ -139,9 +139,11 @@ If the "somewhere else" is the current stack state, then that won't give a word 
 
 If a piece of context information needed to be provided and joined with the fixed information representing a relative word in a series, that context needed a name.  It took the name FRAME! (which had been reclaimed from an internal type in R3-Alpha that was deleted from Ren-C.)
 
-The idea for a frame would be that it would be a binding target, and it would have the same lifetime as a function.  So unlike the words from CLOSURE!, you would not be able to look them up after a function call...because the data for the arguments on the stack would have been cleared away.  However, the lookups would neither crash nor accidentally reactivate to random data due to recycled memory or future calls...a word that had wound up bound to a FRAME! that terminated would be an error for as long as references continued to exist to it.
+The idea for a frame would be that it would be a binding target, and it would have the same lifetime as a function invocation.  So unlike the words from CLOSURE!, you would not be able to look them up after a function call...because the data for the arguments on the stack would have been cleared away.  However, the lookups would neither crash nor accidentally reactivate to random data due to recycled memory or future calls...a word that had wound up bound to a FRAME! that terminated would be an error for as long as references continued to exist to it.
 
 This implied that FRAME!'s implementation shouldn't (and couldn't) just be the call stack pointer for the function invocation from when it was alive.  It would have to be a separate entity, and it would have to participate in the garbage collector.  But it could likely be a very *light* entity, that perhaps even collapsed to the size of a pointer or two in a memory pool while it awaited GC.
+
+*(Note: Some nuanced techniques changed this seeming restriction as well.  A common header format which could distinguish pointers to C struct pointers to "frame invocations" from a pointer that had been "reified" as a GC-managed context assisted in limiting the range of reifications to when stack-formatted cells were escalated to either indefinite lifetime cells or stack-formatted cells at a higher stack level.  It sounds more complicated than it is, but even though it's not that profound it is still beyond the scope of intent of this particular wiki page.)*
 
 # From Relative to Specific
 
